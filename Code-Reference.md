@@ -2,15 +2,16 @@ Defines:
 
 #Makros
 All Makros start "LCDML_"
-
-`LCDML_createMenu(count_of_menu_elements);`
-`LCDML_setup(count_of_menu_elements);`
-`LCDML_add(id, parent, child, content, callback);`
-`LCDML_addAdvanced(id, parent, child, condetion, content, callback, param, settings)`
-`LCDML_getContent(var, id);`
+```
+LCDML_createMenu(count_of_menu_elements);
+LCDML_setup(count_of_menu_elements);
+LCDML_add(id, parent, child, content, callback);
+LCDML_addAdvanced(id, parent, child, condetion, content, callback, param, settings);
+LCDML_getContent(var, id);
+```
 
 #Menu Item Methoden
-
+```
 LCDMenuLib2_menu(uint8_t p_id, uint8_t p_param, uint8_t p_configuration, LCDML_FuncPtr_pu8 p_callback_function, LCDML_FuncPtr_rb p_condetion_function); 
 LCDML_FuncPtr_pu8 getCbFunction();
 void addChild(LCDMenuLib2_menu &c);
@@ -24,10 +25,10 @@ boolean checkType_menu();
 boolean checkType_dynParam();
 void callback(uint8_t p);                     
 boolean checkCallback();
-
+```
 #LCDMenuLib methods
 All methods can be called with "LCDML."
-
+```
 // constructor
 LCDMenuLib2(LCDMenuLib2_menu &p_r ,const uint8_t p_rows, const uint8_t p_cols, LCDML_FuncPtr contentUpdate, LCDML_FuncPtr contentClear, LCDML_FuncPtr menuControl);
               
@@ -101,6 +102,7 @@ void    SCREEN_enable(LCDML_FuncPtr_pu8 function, unsigned long t);
 void    SCREEN_disable();                                           
 void    SCREEN_resetTimer();                                        
 void    SCREEN_start();
+```
                       
 
 
