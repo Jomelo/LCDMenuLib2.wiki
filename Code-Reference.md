@@ -97,6 +97,15 @@ void    SCREEN_enable(LCDML_FuncPtr_pu8 function, unsigned long t);
 void    SCREEN_disable();                                           
 void    SCREEN_resetTimer();                                        
 void    SCREEN_start();
+
+// menu item (only for the display rotine)
+boolean ITEM_setChild();
+boolean ITEM_checkCondetion();
+boolean ITEM_type_checkDefault();
+boolean ITEM_type_checkDynParam();
+uint8_t ITEM_getID();
+void    ITEM_callback();
+boolean ITEM_setNextSibling();
 ```
 
                       
