@@ -10,22 +10,6 @@ LCDML_addAdvanced(id, parent, child, condetion, content, callback, param, settin
 LCDML_getContent(var, id);
 ```
 
-#Menu Item Methoden
-```
-LCDMenuLib2_menu(uint8_t p_id, uint8_t p_param, uint8_t p_configuration, LCDML_FuncPtr_pu8 p_callback_function, LCDML_FuncPtr_rb p_condetion_function); 
-LCDML_FuncPtr_pu8 getCbFunction();
-void addChild(LCDMenuLib2_menu &c);
-LCDMenuLib2_menu * getChild(uint8_t which);   
-LCDMenuLib2_menu * getSibling(uint8_t howfar);
-LCDMenuLib2_menu * getParent();
-uint8_t getID();                              
-boolean checkCondetion();                     
-uint8_t getParam();                           
-boolean checkType_menu();
-boolean checkType_dynParam();
-void callback(uint8_t p);                     
-boolean checkCallback();
-```
 #LCDMenuLib methods
 All methods can be called with "LCDML."
 ```
@@ -102,6 +86,24 @@ void    SCREEN_enable(LCDML_FuncPtr_pu8 function, unsigned long t);
 void    SCREEN_disable();                                           
 void    SCREEN_resetTimer();                                        
 void    SCREEN_start();
+```
+
+
+#Menu Item Methoden
+```
+LCDMenuLib2_menu(uint8_t p_id, uint8_t p_param, uint8_t p_configuration, LCDML_FuncPtr_pu8 p_callback_function, LCDML_FuncPtr_rb p_condetion_function); 
+LCDML_FuncPtr_pu8 getCbFunction();
+void addChild(LCDMenuLib2_menu &c);
+LCDMenuLib2_menu * getChild(uint8_t which);   
+LCDMenuLib2_menu * getSibling(uint8_t howfar);
+LCDMenuLib2_menu * getParent();
+uint8_t getID();                              
+boolean checkCondetion();                     
+uint8_t getParam();                           
+boolean checkType_menu();
+boolean checkType_dynParam();
+void callback(uint8_t p);                     
+boolean checkCallback();
 ```
                       
 
