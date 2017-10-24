@@ -1,4 +1,15 @@
-Defines:
+#Defines
+```
+#define _LCDML_DISP_cols  20
+#define _LCDML_DISP_rows  4 
+#define _LCDML_DISP_cnt   13
+```
+
+#Objects
+```
+LCDML
+LCDML_0
+```
 
 #Makros
 All Makros start "LCDML_"
@@ -88,23 +99,6 @@ void    SCREEN_resetTimer();
 void    SCREEN_start();
 ```
 
-
-#Menu Item Methoden
-```
-LCDMenuLib2_menu(uint8_t p_id, uint8_t p_param, uint8_t p_configuration, LCDML_FuncPtr_pu8 p_callback_function, LCDML_FuncPtr_rb p_condetion_function); 
-LCDML_FuncPtr_pu8 getCbFunction();
-void addChild(LCDMenuLib2_menu &c);
-LCDMenuLib2_menu * getChild(uint8_t which);   
-LCDMenuLib2_menu * getSibling(uint8_t howfar);
-LCDMenuLib2_menu * getParent();
-uint8_t getID();                              
-boolean checkCondetion();                     
-uint8_t getParam();                           
-boolean checkType_menu();
-boolean checkType_dynParam();
-void callback(uint8_t p);                     
-boolean checkCallback();
-```
                       
 
 
