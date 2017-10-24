@@ -1,19 +1,19 @@
 #Defines
-```
+```c
 #define _LCDML_DISP_cols  20
 #define _LCDML_DISP_rows  4 
 #define _LCDML_DISP_cnt   13
 ```
 
 #Objects
-```
+```c
 LCDML
 LCDML_0
 ```
 
 #Makros
 All Makros start "LCDML_"
-```
+```c
 LCDML_createMenu(count_of_menu_elements);
 LCDML_setup(count_of_menu_elements);
 LCDML_add(id, parent, child, content, callback);
@@ -23,7 +23,7 @@ LCDML_getContent(var, id);
 
 #LCDMenuLib methods
 All methods can be called with "LCDML."
-```
+```c
 // constructor
 LCDMenuLib2(LCDMenuLib2_menu &p_r ,const uint8_t p_rows, const uint8_t p_cols, LCDML_FuncPtr contentUpdate, LCDML_FuncPtr contentClear, LCDML_FuncPtr menuControl);
               
