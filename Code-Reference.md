@@ -3,11 +3,11 @@ Defines:
 #Makros
 All Makros start "LCDML_"
 
-LCDML_createMenu(count_of_menu_elements);
-LCDML_setup(count_of_menu_elements);
-LCDML_add(id, parent, child, content, callback);
-LCDML_addAdvanced(id, parent, child, condetion, content, callback, param, settings)
-LCDML_getContent(var, id);
+`LCDML_createMenu(count_of_menu_elements);`
+`LCDML_setup(count_of_menu_elements);`
+`LCDML_add(id, parent, child, content, callback);`
+`LCDML_addAdvanced(id, parent, child, condetion, content, callback, param, settings)`
+`LCDML_getContent(var, id);`
 
 #Menu Item Methoden
 
