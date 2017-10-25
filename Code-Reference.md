@@ -1,50 +1,81 @@
 #Defines
 ```c
+// display characteristics
 #define _LCDML_DISP_cols  20
 #define _LCDML_DISP_rows  4 
-#define _LCDML_DISP_cnt   13
+
+// this value have to be the same as the last menu element
+#define _LCDML_DISP_cnt    17  
+
 ```
 
 #Objects
 ```c
-LCDML
-LCDML_0
+LCDML   // object of the LCDMenuLib2 class
+LCDML_0 // object of the first menu element
 ```
 
 #Makros
 All Makros start "LCDML_"
 ```c
-LCDML_createMenu(count_of_menu_elements);
-LCDML_setup(count_of_menu_elements);
+// create some global used variables, have to be called under the 
+// creation of the menu and outside of any other functions 
+LCDML_createMenu(_LCDML_DISP_cnt); 
+
+// have to be placed in the main setup function 
+LCDML_setup(_LCDML_DISP_cnt);
+
+// add menu elements to the menu
+// id       = starts with 0 and have to increment with '1' 
+// parent   = at level 0 the parent is "LCDML_0" 
+//            at every other level the parent is the name of the level before + 
+//            the child number _1, _2, ...
+// child    = 1,2,3 is the number of a child (starts with 1)
+// content  = is the displayed name of a menu element, can be set to "" when it is dynamic
+// callback = is the menu function which is called when the element is activ
+//            can be set to NULL if no menu function exists 
 LCDML_add(id, parent, child, content, callback);
+
+// add a advanced menu element
+// id, parent, child, content have the same functionality to LCDML_add
+// callback = depending on settings: 
+//            settings = _LCDML_TYPE_default => it is a normal menu function
+//            settings = _LCDML_TYPE_dynParam => it is a dynContent function
+// param    = is a number (0-255) which is a parameter of every menu function 
+// condetion= is a function with a "boolean" return value
+//              
 LCDML_addAdvanced(id, parent, child, condetion, content, callback, param, settings);
+
+// get the menu element name and copy the name in the "var" variable 
+// var = is a string with _LCDML_DISP_cols characters
+// id  = is the id of menu element
 LCDML_getContent(var, id);
 ```
 
-#LCDMenuLib methods
+##LCDMenuLib methods
 All methods can be called with "LCDML."
 ```c
 // constructor
 LCDMenuLib2(LCDMenuLib2_menu &p_r ,const uint8_t p_rows, const uint8_t p_cols, LCDML_FuncPtr contentUpdate, LCDML_FuncPtr contentClear, LCDML_FuncPtr menuControl);
               
 // public methods
-void loop();
-void loop_menu();
-void loop_control();
+LCDML.loop();
+LCDML.loop_menu();
+LCDML.loop_control();
 
  // Menu           
-LCDMenuLib2_menu * MENU_getObj();
-void    MENU_display(uint8_t update=0);   
-void    MENU_goRoot();                    
-uint8_t MENU_getLayer();                  
-uint8_t MENU_getCursorPos();              
-uint8_t MENU_getCursorPosAbs();           
-uint8_t MENU_getChilds();                 
-uint8_t MENU_getParentId();               
-uint8_t MENU_getParentId(uint8_t p_layer);
-uint8_t MENU_getScroll(void);
-void    MENU_enRollover(void);
-void    MENU_disRollover(void);
+LCDML.MENU_getObj();                      // return an object LCDMenuLib2_menu * 
+LCDML.MENU_display(uint8_t update=0);     // no return / 0 => no display update, 1 = display update   
+LCDML.MENU_goRoot();                      // no return
+LCDML.MENU_enRollover();                  // no return
+LCDML.MENU_disRollover();                 // no return
+LCDML.MENU_getLayer();                    // return uint8_t                  
+LCDML.MENU_getCursorPos();                // return uint8_t 
+LCDML.MENU_getCursorPosAbs();             // return uint8_t
+LCDML.MENU_getChilds();                   // return uint8_t
+LCDML.MENU_getParentId();                 // return uint8_t
+LCDML.MENU_getParentId(uint8_t p_layer);  // return uint8_t
+LCDML.MENU_getScroll();                   // return uint8_t
 
 // BT = Button
 boolean BT_setup();     
