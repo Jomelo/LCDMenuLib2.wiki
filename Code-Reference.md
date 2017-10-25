@@ -1,4 +1,5 @@
-#Defines
+##Defines
+
 ```c
 // display characteristics
 #define _LCDML_DISP_cols  20
@@ -9,14 +10,17 @@
 
 ```
 
-#Objects
+##Objects
+
 ```c
 LCDML   // object of the LCDMenuLib2 class
 LCDML_0 // object of the first menu element
 ```
 
-#Makros
+##Makros
+
 All Makros start "LCDML_"
+
 ```c
 // create some global used variables, have to be called under the 
 // creation of the menu and outside of any other functions 
@@ -53,7 +57,9 @@ LCDML_getContent(var, id);
 ```
 
 ##LCDMenuLib methods
+
 All methods can be called with "LCDML."
+
 ```c
 // constructor
 LCDMenuLib2(LCDMenuLib2_menu &p_r ,const uint8_t p_rows, const uint8_t p_cols, LCDML_FuncPtr contentUpdate, LCDML_FuncPtr contentClear, LCDML_FuncPtr menuControl);
@@ -78,56 +84,60 @@ LCDML.MENU_getParentId(uint8_t p_layer);  // return uint8_t
 LCDML.MENU_getScroll();                   // return uint8_t
 
 // BT = Button
-boolean BT_setup();     
-void    BT_enter();     
-void    BT_up();        
-void    BT_down();      
-void    BT_left();      
-void    BT_right();     
-void    BT_quit();     
-void    BT_resetAll();  
-void    BT_resetEnter();
-void    BT_resetUp();   
-void    BT_resetDown(); 
-void    BT_resetLeft(); 
-void    BT_resetRight();
-boolean BT_checkAny();  
-boolean BT_checkEnter();
-boolean BT_checkUp();                      
-boolean BT_checkDown();                    
-boolean BT_checkLeft();                    
-boolean BT_checkRight();                   
+// is called once only
+LCDML.BT_setup();           // return boolean /
+     
+LCDML.BT_enter();           // no return   
+LCDML.BT_up();        
+LCDML.BT_down();      
+LCDML.BT_left();      
+LCDML.BT_right();     
+LCDML.BT_quit();  
+   
+LCDML.BT_resetAll();       // no return
+LCDML.BT_resetEnter();
+LCDML.BT_resetUp();   
+LCDML.BT_resetDown(); 
+LCDML.BT_resetLeft(); 
+LCDML.BT_resetRight();
+
+LCDML.BT_checkAny();      // return boolean
+LCDML.BT_checkEnter();
+LCDML.BT_checkUp();                      
+LCDML.BT_checkDown();                    
+LCDML.BT_checkLeft();                    
+LCDML.BT_checkRight();                   
 
 // Display              
-void    DISP_menuUpdate();                 
-void    DISP_clear();                      
-boolean DISP_checkMenuUpdate();            
-boolean DISP_checkMenuCursorUpdate();      
-uint8_t DISP_getMenuContentId(uint8_t n);  
+LCDML.DISP_menuUpdate();                 
+LCDML.DISP_clear();                      
+LCDML.DISP_checkMenuUpdate();           // return boolean          
+LCDML.DISP_checkMenuCursorUpdate();     // return boolean      
+LCDML.DISP_getMenuContentId(uint8_t n);  // return uint8_t
            
 // Menu function
-boolean FUNC_setup();                      
-boolean FUNC_loop();                       
-boolean FUNC_close();                      
-void    FUNC_goBackToMenu(uint8_t e=0);    
-uint8_t FUNC_getID();                                   
-void    FUNC_setLoopInterval(unsigned long t);
-void    FUNC_disableScreensaver();
+LCDML.FUNC_setup();                           // return boolean                     
+LCDML.FUNC_loop();                         // return boolean
+LCDML.FUNC_close();                         // return boolean
+LCDML.FUNC_goBackToMenu(uint8_t e=0);   // no return / e=0 close function, e=1 close function and go a layer back    
+LCDML.FUNC_getID();                      // return uint8_t                                  
+LCDML.FUNC_setLoopInterval(unsigned long t); // no return
+LCDML.FUNC_disableScreensaver();             // no return
   
 // Timmer
-boolean TIMER_ms(unsigned long &var, unsigned long t);  
-void    TIMER_msReset(unsigned long &var);              
-boolean TIMER_us(unsigned long &var, unsigned long t);  
-void    TIMER_usReset(unsigned long &var);              
+LCDML.TIMER_ms(unsigned long &var, unsigned long t);  // return boolean
+LCDML.TIMER_msReset(unsigned long &var);              // no return
+LCDML.TIMER_us(unsigned long &var, unsigned long t);  // retun boolean
+LCDML.TIMER_usReset(unsigned long &var);              // no return
 
 // Other
-boolean OTHER_jumpToFunc(LCDML_FuncPtr_pu8 p_search);      
+LCDML.OTHER_jumpToFunc(LCDML_FuncPtr_pu8 p_search); // return boolean      
 
 // Screensaver
-void    SCREEN_enable(LCDML_FuncPtr_pu8 function, unsigned long t); 
-void    SCREEN_disable();                                           
-void    SCREEN_resetTimer();                                        
-void    SCREEN_start();
+LCDML.SCREEN_enable(LCDML_FuncPtr_pu8 function, unsigned long t); // no return 
+LCDML.SCREEN_disable();                                           // no return
+LCDML.SCREEN_resetTimer();                                        // no return
+LCDML.SCREEN_start();                                             // no return
 ```
 
                       
