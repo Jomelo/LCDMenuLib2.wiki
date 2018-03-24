@@ -100,13 +100,15 @@ LCDML.BT_resetUp();
 LCDML.BT_resetDown(); 
 LCDML.BT_resetLeft(); 
 LCDML.BT_resetRight();
+LCDML.BT_resetQuit();
 
 LCDML.BT_checkAny();      // return boolean
 LCDML.BT_checkEnter();
 LCDML.BT_checkUp();                      
 LCDML.BT_checkDown();                    
 LCDML.BT_checkLeft();                    
-LCDML.BT_checkRight();                   
+LCDML.BT_checkRight(); 
+LCDML.BT_checkQuit();                  
 
 // Display              
 LCDML.DISP_menuUpdate();                 
@@ -131,7 +133,12 @@ LCDML.TIMER_us(unsigned long &var, unsigned long t);  // retun boolean
 LCDML.TIMER_usReset(unsigned long &var);              // no return
 
 // Other
-LCDML.OTHER_jumpToFunc(LCDML_FuncPtr_pu8 p_search); // return boolean      
+LCDML.OTHER_jumpToFunc(LCDML_FuncPtr_pu8 p_search);                 // return boolean (true when an element is found) 
+LCDML.OTHER_jumpToFunc(LCDML_FuncPtr_pu8 p_search, uint8_t para);   // return boolean (true when an element is found)            
+LCDML.OTHER_jumpToID(uint8_t p_search);                             // return boolean (true when an element is found) 
+LCDML.OTHER_jumpToID(uint8_t p_search, uint8_t para=0);             // return boolean (true when an element is found)
+LCDML.OTHER_setCursorToID(uint8_t p_search);                        // return boolean (true when an element is found) 
+LCDML.OTHER_setCursorToFunc(LCDML_FuncPtr_pu8 p_search);            // return boolean (true when an element is found)     
 
 // Screensaver
 LCDML.SCREEN_enable(LCDML_FuncPtr_pu8 function, unsigned long t); // no return 
