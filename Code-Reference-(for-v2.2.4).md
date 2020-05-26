@@ -67,12 +67,16 @@ LCDMenuLib2(LCDMenuLib2_menu &p_r ,const uint8_t p_rows, const uint8_t p_cols, L
 
 // init method
 void                LCDML.init(uint8_t);                          // initialisation of the menu / reset the complete menu
+```
 
+```c
 // loop methods
 void                LCDML.loop(void);                             // call the loop_menu and the loop_control function
 void                LCDML.loop_control(void);                     // call callback function to control the menu 
 void                LCDML.loop_menu(void);                        // checks if a button or a menu function are needed and call them
+```
 
+```c
 // menu methods            
 void                LCDML.MENU_display(uint8_t update=0);         // update the current menu structure but do not display it
 void                LCDML.MENU_goRoot(void);                      // set the cursor to the root element
@@ -92,11 +96,15 @@ uint8_t             LCDML.MENU_getScroll(void);                   // get the cur
 uint8_t             LCDML.MENU_getLastActiveFunctionID(void);     // returns the id of the last active function
 uint8_t             LCDML.MENU_getLastCursorPositionID(void);     // returns the last cursor position function id
 uint8_t             LCDML.MENU_getElementIDFromCursorPos(void);   // returns the menu element id from current cursor position            
+```
 
+```c
 LCDMenuLib2_menu *  LCDML.MENU_getDisplayedObj(void);             // get the objection with the current content to display                    
 LCDMenuLib2_menu *  LCDML.MENU_getCurrentObj(void);               // get the current menu child object
 LCDMenuLib2_menu *  LCDML.MENU_getRootObj(void);                  // get the root menu object
+```
 
+```c
 // BT = button methods
 bool                LCDML.BT_setup(void);                         // check if the button initialisation was done
 void                LCDML.BT_enter(void);                         // set button enter
@@ -121,7 +129,9 @@ bool                LCDML.BT_checkDown(void);                     // check down 
 bool                LCDML.BT_checkLeft(void);                     // check left button
 bool                LCDML.BT_checkRight(void);                    // check right button
 bool                LCDML.BT_checkQuit(void);                     // check quit button        
+```
 
+```c
 // CE = custom event
 bool                LCDML.CE_setup(void);                         // check if the button initialisation was done
 void                LCDML.CE_set(uint8_t p_event);                // set button enter           
@@ -134,7 +144,9 @@ bool                LCDML.CE_check(uint8_t p_event);              // check enter
 //
 void                LCDML.CE_setOnChangeCbFunction(uint8_t p_event, LCDML_FuncPtr_pu8 p_function);    // add callback function
 void                LCDML.CE_clearOnChangeCbFunction(uint8_t p_event);                                // remove callback function
+```
 
+```c
 // display methods
 void                LCDML.DISP_update(void);                                  // display the content and update the menu structure 
 void                LCDML.DISP_menuUpdate(void);                              // display the content but do not update the menu structure
@@ -142,7 +154,9 @@ void                LCDML.DISP_clear(void);                                   //
 bool                LCDML.DISP_checkMenuUpdate(void);                         // check if there is new content to display
 bool                LCDML.DISP_checkMenuCursorUpdate(void);                   // check if the cursor was moved
 uint8_t             LCDML.DISP_getMenuContentId(uint8_t n);                   // get the id`s from a contentelement for a special line 
+```
 
+```c
 // menu function methods
 bool                LCDML.FUNC_setup(void);                                   // check if a menu function is called the first time to init some things
 bool                LCDML.FUNC_loop(void);                                    // check if a menu function is running in a loop
@@ -156,12 +170,17 @@ void                LCDML.FUNC_setGBAToLastFunc(void);                        //
 void                LCDML.FUNC_setGBA(void);                                  // set a special "go back handling" which decide between the two function above 
 void                LCDML.FUNC_setCEMask(unsigned long p_mask);               // set a mask to enable only special events for a menu function
 
+```
+
+```c
 // timer methods
 bool                LCDML.TIMER_ms(unsigned long &p_var, unsigned long p_t);  // a small timer based on the millis() function
 void                LCDML.TIMER_msReset(unsigned long &p_var);                // reset the millis timer 
 bool                LCDML.TIMER_us(unsigned long &p_var, unsigned long p_t);  // a small timer based on the micros() function
 void                LCDML.TIMER_usReset(unsigned long &p_var);                // reset the micros timer
+```
 
+```c
 // other methods
 void                LCDML.OTHER_jumpToFunc(LCDML_FuncPtr_pu8 p_search, uint8_t p_para = 0);   // jumpTo a defined function based on the function name 
 void                LCDML.OTHER_jumpToID(uint8_t p_search, uint8_t p_para = 0);               // jumpTo a defined function based on the function id
@@ -169,7 +188,9 @@ void                LCDML.OTHER_setCursorToID(uint8_t p_search);                
 void                LCDML.OTHER_setCursorToFunc(LCDML_FuncPtr_pu8 p_search);                  // set the cursor to a defined function based on the function name
 uint8_t             LCDML.OTHER_getIDFromFunction(LCDML_FuncPtr_pu8 p_search);                // get the menu element id from a menu element function name 
 void                LCDML.OTHER_updateFunc(void);                                             // update a menu function directly when it runs             
+```
 
+```c
 // screensaver methods
 void                LCDML.SCREEN_enable(LCDML_FuncPtr_pu8 p_function, unsigned long p_t);     // enable the screensaver feature 
 void                LCDML.SCREEN_disable(void);                                               // disable the screensaver feature
