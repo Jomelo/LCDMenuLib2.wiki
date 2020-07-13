@@ -95,7 +95,9 @@ uint8_t             LCDML.MENU_getParentID(uint8_t p_layer=0);    // get the par
 uint8_t             LCDML.MENU_getScroll(void);                   // get the current scroll value
 uint8_t             LCDML.MENU_getLastActiveFunctionID(void);     // returns the id of the last active function
 uint8_t             LCDML.MENU_getLastCursorPositionID(void);     // returns the last cursor position function id
-uint8_t             LCDML.MENU_getElementIDFromCursorPos(void);   // returns the menu element id from current cursor position            
+uint8_t             LCDML.MENU_getElementIDFromCursorPos(void);   // returns the menu element id from current cursor position   
+void                LCDML.MENU_setDynFunctionContentUpdate(void); // this is a special function for dynamic content to update the dynamic content again
+void                LCDML.MENU_clearDynFunctionContentUpdate(void);// this is a special function to clear the dynamic content update. this function is called internally                
 ```
 
 ```c
@@ -103,6 +105,8 @@ LCDMenuLib2_menu *  LCDML.MENU_getDisplayedObj(void);             // get the obj
 LCDMenuLib2_menu *  LCDML.MENU_getCurrentObj(void);               // get the current menu child object
 LCDMenuLib2_menu *  LCDML.MENU_getRootObj(void);                  // get the root menu object
 ```
+
+
 
 ```c
 // BT = button methods
